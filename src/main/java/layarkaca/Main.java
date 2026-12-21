@@ -4,10 +4,12 @@
  */
 package layarkaca;
 
-/**
- *
- * @author ASUS
- */
+import layarkaca.Controller.AppController;
+import layarkaca.Model.PenyimpananData;
+import layarkaca.View.ConsoleView;
+
 public class Main {
-    
+    public static void main(String[] args) {
+        new AppController(new ConsoleView(), PenyimpananData.dataAwal()).jalankan();
+    }
 }

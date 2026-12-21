@@ -8,7 +8,7 @@ package layarkaca.Controller;
 import layarkaca.Model.Pemesan;
 import layarkaca.Model.PenyimpananData;
 import layarkaca.Model.Tiket;
-import layarKaca.View.LayarView;
+import layarkaca.View.LayarView;
 
 // Alur aplikasi: login, lalu menu berulang sampai logout.
 // Memakai View lewat interface LayarView, jadi bisa diuji dengan View palsu.
