@@ -41,5 +41,7 @@ public class Pemesan {
     public String getEmail() {
         return email; }
     public boolean cocokPassword(String input) { 
-    return password.equals(input); }
+        return password.equals(input); }
+    public String getPassword() {
+        return password; }
 }
