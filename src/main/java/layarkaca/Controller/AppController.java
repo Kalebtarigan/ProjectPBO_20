@@ -5,6 +5,7 @@
 
 package layarkaca.Controller;
 
+import layarkaca.DAO.DataAksesException;
 import layarkaca.Model.Pemesan;
 import layarkaca.Model.PenyimpananData;
 import layarkaca.Model.Tiket;
@@ -23,10 +24,16 @@ public class AppController {
     private final AuthController auth;
     private final TiketController tiketCtl;
 
-    public AppController(LayarView view, PenyimpananData data) {
+    // Dipakai Main: controller sudah dibuat dengan DAO (database)
+    public AppController(LayarView view, AuthController auth, TiketController tiketCtl) {
         this.view = view;
-        this.auth = new AuthController(data);
-        this.tiketCtl = new TiketController(data);
+        this.auth = auth;
+        this.tiketCtl = tiketCtl;
+    }
+
+    // Untuk unit test: data di memori
+    public AppController(LayarView view, PenyimpananData data) {
+        this(view, new AuthController(data), new TiketController(data));
     }
 
     public void jalankan() {
@@ -44,6 +51,8 @@ public class AppController {
                 view.error("Input angka tidak valid");
             } catch (IllegalArgumentException e) {
                 view.error("Gagal: " + e.getMessage()); // aturan bisnis atau validasi Model
+            } catch (DataAksesException e) {
+                view.error("Kesalahan database: " + e.getMessage());
             }
         }
     }
@@ -59,6 +68,9 @@ public class AppController {
                 return p;
             } catch (AturanBisnisException e) {
                 view.error(e.getMessage());
+            } catch (DataAksesException e) {
+                view.error("Kesalahan database: " + e.getMessage());
+                return null;
             }
         }
         view.error("Salah " + AuthController.BATAS_SALAH + " kali. Sesi login diakhiri.");

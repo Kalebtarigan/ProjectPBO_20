@@ -5,6 +5,9 @@
 
 package layarkaca.Controller;
 
+import java.util.Optional;
+import layarkaca.DAO.PemesanDao;
+import layarkaca.Memori.PemesanDaoMemori;
 import layarkaca.Model.Pemesan;
 import layarkaca.Model.PenyimpananData;
 
@@ -13,21 +16,25 @@ public class AuthController {
 
     public static final int BATAS_SALAH = 3; // aturan bisnis 7
 
-    private final PenyimpananData data;
+    private final PemesanDao pemesanDao;
     private int percobaanSalah = 0;
 
+    public AuthController(PemesanDao pemesanDao) {
+        this.pemesanDao = pemesanDao;
+    }
+
+    // Untuk unit test: data di memori
     public AuthController(PenyimpananData data) {
-        this.data = data;
+        this(new PemesanDaoMemori(data));
     }
 
     // Mengembalikan pemesan jika cocok, selain itu melempar AturanBisnisException
     public Pemesan login(String email, String password) {
         String e = (email == null) ? "" : email.trim();
-        for (Pemesan p : data.getDaftarPemesan()) {
-            if (p.getEmail().equalsIgnoreCase(e) && p.cocokPassword(password)) {
-                percobaanSalah = 0;
-                return p;
-            }
+        Optional<Pemesan> p = pemesanDao.cariByEmail(e);
+        if (p.isPresent() && p.get().cocokPassword(password)) {
+            percobaanSalah = 0;
+            return p.get();
         }
         percobaanSalah++;
         throw new AturanBisnisException("Email atau password salah. Sisa percobaan: "
