@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package layarkaca.Controller;
+package layarkaca.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,6 +16,8 @@ import layarkaca.Model.Pembayaran;
 import layarkaca.Model.Pemesan;
 import layarkaca.Model.PenyimpananData;
 import layarkaca.Model.Tiket;
+import layarkaca.Controller.AturanBisnisException;
+import layarkaca.Controller.TiketController;
 
 // Menguji aturan bisnis TiketController (tanpa View).
 public class TiketControllerTest {
