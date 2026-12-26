@@ -15,11 +15,10 @@ import layarkaca.DAO.DataAksesException;
 public final class Koneksi {
 
     private static final String HOST = "localhost";
-    private static final String PORT = "5432";        
-    private static final String DATABASE = "LayarKaca"; 
-    private static final String USER = "postgres";    
-    private static final String PASSWORD = "140000";
-
+    private static final String PORT = "5432";         
+    private static final String DATABASE = "LayarKaca";
+    private static final String USER = "postgres";   
+    private static final String PASSWORD = "";        
 
     private static final String URL = ambil("LAYARKACA_DB_URL",
             "jdbc:postgresql://" + HOST + ":" + PORT + "/" + DATABASE);
@@ -30,13 +29,16 @@ public final class Koneksi {
         String nilai = System.getenv(nama);
         return (nilai == null || nilai.isBlank()) ? bawaan : nilai;
     }
+    
     public static Connection buka() {
+        String password = ambil("LAYARKACA_DB_PASSWORD", PASSWORD);
         try {
-            return DriverManager.getConnection(URL, ambil("LAYARKACA_DB_USER", USER),
-                    ambil("LAYARKACA_DB_PASSWORD", PASSWORD));
+            return DriverManager.getConnection(URL, ambil("LAYARKACA_DB_USER", USER), password);
         } catch (SQLException e) {
+            String petunjuk = password.isEmpty()
+                    ? " (password kosong: isi environment variable LAYARKACA_DB_PASSWORD)" : "";
             throw new DataAksesException("Gagal terhubung ke database (" + URL + "): "
-                    + e.getMessage(), e);
+                    + e.getMessage() + petunjuk, e);
         }
     }
 }
