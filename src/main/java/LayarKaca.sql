@@ -21,7 +21,7 @@ CREATE TABLE tiket (
     id_tiket          varchar(10)   PRIMARY KEY,
     id_pemesan        integer       NOT NULL REFERENCES pemesan(id_pemesan),
     id_film           integer       NOT NULL REFERENCES film(id_film),
-    jumlah_tiket      smallint      NOT NULL CHECK (jumlah_tiket > 0),
+    jumlah_tiket      integer     NOT NULL CHECK (jumlah_tiket > 0),
     tanggal_pemesanan date          NOT NULL,
     harga             numeric(12,2) NOT NULL CHECK (harga > 0),
     status            varchar(20)   NOT NULL DEFAULT 'AKTIF'
@@ -44,3 +44,5 @@ INSERT INTO film VALUES
     (1, 'Laskar Pelangi 2', 50000, 'Drama',       100, CURRENT_DATE + 7),
     (2, 'Petualangan Del',  45000, 'Petualangan',  80, CURRENT_DATE + 10),
     (3, 'Malam Jumat',      40000, 'Horor',        60, CURRENT_DATE + 14);
+
+
